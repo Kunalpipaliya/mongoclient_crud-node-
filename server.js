@@ -20,13 +20,20 @@ const student=database.collection('characters')
 
 app.get("/",async(req,res)=>{
     const data=await student.find().toArray()
-    res.render("app.ejs",{data})
+    res.render("app.ejs",{data,editData:null})
 })
 
 
-app.get("/createData",(req,res)=>{
+app.get("/createData",async(req,res)=>{
     const data=req.query
-    student.insertOne(data) 
+    if(data.id!=="")
+    {
+       await student.updateOne({_id:new objId(data.id)},{$set:data})
+    }
+    else{
+
+       await student.insertOne(data) 
+    }
     res.redirect("/")
 
 })
@@ -38,5 +45,12 @@ app.get("/delete/:deleteId",(req,res)=>{
     res.redirect("/")
 })
 
+app.get("/update/:updateId",async(req,res)=>{
+    const id=req.params.updateId
+    const editData=await student.findOne({_id:new objId(id)})
+    const data=await student.find().toArray()
+
+    res.render("app.ejs",{editData,data})
+})
 
 app.listen("3001")

@@ -1,7 +1,8 @@
 <form action="/createData">
-    <input type="text" name="name" placeholder="name">
+    <input type="hidden" name="id" value="<%=editData?editData._id:"" %>">
+    <input type="text" name="name" placeholder="name" value="<%=editData?editData.name:"" %>">
     <br>
-    <input type="number" name="age" placeholder="age">
+    <input type="number" name="age" placeholder="age" value="<%=editData?editData.age:"" %>">
     <br>
     <button type="submit">
         submit
@@ -28,7 +29,10 @@
                 <%= item.age %>
             </td>
             <td>
-                <a href="/delete/<%= item._id %>">Delete    </a>
+                <a href="/delete/<%= item._id %>">Delete</a>
+            </td>
+            <td>
+                <a href="/update/<%= item._id %>">Update</a>
             </td>
         </tr>
         <% }) %>
