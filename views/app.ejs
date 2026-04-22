@@ -1,0 +1,35 @@
+<form action="/createData">
+    <input type="text" name="name" placeholder="name">
+    <br>
+    <input type="number" name="age" placeholder="age">
+    <br>
+    <button type="submit">
+        submit
+    </button>
+</form>
+<table border="1">
+    <tr>
+        <th>Sr no.</th>
+        <th>Character Name</th>
+        <th>Age</th>
+        <th>Delete</th>
+    </tr>
+    <%
+     data.map((item,index)=>{
+        %>
+        <tr>
+            <td>
+                <%= index+1 %>
+            </td>
+            <td>
+                <%= item.name %>
+            </td>
+            <td>
+                <%= item.age %>
+            </td>
+            <td>
+                <a href="/delete/<%= item._id %>">Delete    </a>
+            </td>
+        </tr>
+        <% }) %>
+</table>
